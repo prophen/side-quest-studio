@@ -24,7 +24,7 @@ export function setupLogbook({ $, storage, download, announce, goStation }) {
     );
   const snapshot = () => JSON.stringify(values());
   const dirty = () => draft !== null && snapshot() !== baseline;
-  function refresh() {
+  function refresh(showEditorError = false) {
     try {
       data = readLogbook(storage);
       const unlocked = data.entries.length > 0;
@@ -65,6 +65,7 @@ export function setupLogbook({ $, storage, download, announce, goStation }) {
       li.textContent = error.message;
       $("log-list").replaceChildren(li);
       $("log-backup").textContent = "Download stored log data";
+      if (showEditorError) $("log-error").textContent = error.message;
       announce(error.message);
       return false;
     }
@@ -174,9 +175,15 @@ export function setupLogbook({ $, storage, download, announce, goStation }) {
       $("log-recovery").hidden = true;
       $("log-error").textContent = "";
       $("log-copy").hidden = true;
-      refresh();
+      const refreshed = refresh(true);
       cache();
       $("log-save").textContent = "Saved ✓";
+      if (!refreshed) {
+        $("log-state").textContent =
+          "Entry saved, but your logbook could not be refreshed." +
+          cacheWarning;
+        return;
+      }
       $("log-state").textContent =
         (result.first
           ? "First log saved. Your logbook is beside the computer now."
