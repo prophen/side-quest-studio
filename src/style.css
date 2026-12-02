@@ -707,7 +707,8 @@ textarea::placeholder {
 }
 .logbook {
   left: 72%;
-  top: 46%;
+  /* Keep the full 44px target above the workbench, with an 8px gap. */
+  top: min(46%, calc(57% - 52px));
 }
 .logbook > span {
   background: var(--amber);
@@ -749,6 +750,11 @@ textarea::placeholder {
   margin-top: 12px;
 }
 @media (max-width: 760px) {
+  .logbook {
+    /* On phones, use the space beside the workbench, clear of the Board. */
+    left: calc(66% - 52px);
+    top: 59%;
+  }
   .quests {
     grid-template-columns: 1fr;
     gap: 32px;
