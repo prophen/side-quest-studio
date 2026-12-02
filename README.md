@@ -55,7 +55,7 @@ Open Graph tags need the public site address. Build with `VITE_SITE_URL=https://
 
 ## Verification and review
 
-The automated suite covers empty input, persistence/restoration, edits and timestamps, repeated saves, export, quota/access failures, corruption, draft reload recovery, simultaneous tabs and stale edits, literal HTML rendering, keyboard dialogs, mobile overflow, and reduced motion. GitHub Actions runs the same check command. Visual checks use local Playwright screenshots; no deployment is configured.
+The automated suite covers empty input, persistence/restoration, edits and timestamps, repeated saves, export, quota/access failures, corruption, draft reload recovery, simultaneous tabs and stale edits, literal HTML rendering, keyboard dialogs, mobile overflow, and reduced motion. GitHub Actions runs the same check command. Visual checks use local Playwright screenshots. Vercel provides PR preview deployments; a successful preview does not establish that the change is merged into main or deployed to production.
 
 Qodo completed its review of PR #1 at `d4c071a`, identifying two recommended fixes: stale notebook entries after storage errors and potentially outdated draft recovery. The follow-up replaces stale entries with an error state and labels recovered drafts as cached copies that may lack recent edits. Three browser regression tests cover these cases. See [docs/REVIEW-LESSONS.md](docs/REVIEW-LESSONS.md). Review of the follow-up commit must be verified separately; local test success does not establish a clean Qodo review.
 

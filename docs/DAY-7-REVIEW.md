@@ -1,7 +1,8 @@
 # Day 7: close the feedback loop
 
-Work in progress for the [Day 7 challenge](https://github.com/orgs/qodo-hackathon/discussions/9).
-The discussion submission should wait for a completed Qodo review of the PR head.
+Historical implementation record for the [Day 7 challenge](https://github.com/orgs/qodo-hackathon/discussions/9).
+The dated integration evidence below supersedes the original pending-review
+statements; this note does not independently establish current merge readiness.
 
 ## Work implemented
 
@@ -53,7 +54,7 @@ failure-state and cached-draft handling; this search failure is not a review ver
 
 PR: [#12](https://github.com/prophen/side-quest-studio/pull/12).
 
-Qodo completed run 1899945 on `09643ed8b7123b38ccc2f25af3cf27c278fe9a84`.
+Qodo completed its initial review on `09643ed8b7123b38ccc2f25af3cf27c278fe9a84`.
 The structured Review Resolver read returned three open findings, all remediation
 recommended. The reviewed SHA matched both the PR head and the local checkout.
 
@@ -77,12 +78,81 @@ recommended. The reviewed SHA matched both the PR head and the local checkout.
   text/cache survives with exactly one dialog. Another test keeps an open logbook
   visible when travel finishes.
 
-No finding is left unchanged. These code corrections do not themselves close the
-Qodo findings. No dismissal or mark-implemented write was made; automatic
-re-attribution and review of the updated PR head remain pending.
+All three original findings above were corrected. Qodo subsequently reported
+them as `implemented` at `79457b56e517899f67ffb839037ffba05b53b771` and
+`7e8780f743d14e0c956b54fab16c5532237a1138`; a structured read on December 2,
+2026 confirmed those dispositions. No manual disposition write was made. Later
+findings are separate and are recorded below.
 
 Review-fix checks: `npm run check` passed with 15 unit tests, 44 Chromium browser
 tests, and the production build. `npx prettier --check AGENTS.md
 docs/DAY-7-REVIEW.md` and `git diff --check` passed. GitHub's three checks passed
 on the original `09643ed`; checks and Qodo review of the follow-up must be verified
 separately.
+
+## December 2, 2026: workbench integration
+
+Before integration, Qodo's latest completed review covered parent head
+`7e8780f743d14e0c956b54fab16c5532237a1138`, with `review_complete: true`.
+It retained the following open findings (no separate type was supplied in this
+structured read):
+
+- `4a72f178-c3df-4949-9855-8439e6b68b89` — Maintainability /
+  `action_required` (High): stale review evidence. Valid documentation gap;
+  this update distinguishes historical review outcomes from combined-head
+  verification. It does not claim that a prior review covers a new commit.
+- `0f2d6a14-1867-4479-acf6-ca212fa70e02` — Observability /
+  `remediation_recommended` (Medium): post-save read error overwritten by
+  success. Corrected by [PR #17](https://github.com/prophen/side-quest-studio/pull/17),
+  now merged into the workbench branch. It retains the completed write and
+  revision, displays the refresh error, and skips the success announcement.
+- `a7ba7cad-7795-48ab-970c-f4eb4fcab958` — Correctness /
+  `remediation_recommended` (Medium): overlapping room targets. Corrected by
+  [PR #18](https://github.com/prophen/side-quest-studio/pull/18), now merged into
+  the workbench branch, with geometry and pointer-interaction regressions.
+- `718be163-22ae-4619-b71c-3a602673e111` — Correctness / `informational`
+  (Low): empty logbook export contains only a heading. Valid, unchanged.
+
+PR #17's completed review covers `9a62d67a9d626b0df243255323ea6307809c8e03`,
+with `review_complete: true`. Its only finding is
+`274635b3-83e9-4b9c-b477-4cfd671c6596` — Correctness / `informational`
+(Low), pending: a later successful cross-tab refresh leaves the editor's error
+message stale. Valid by inspection, unchanged. Historical local finding
+`0209d900-04d9-4a86-a03b-87fd66ed48e0` — Observability / `informational`
+reports the same limitation and remains unchanged.
+
+PR #18's completed review covers `eb7f322f07d13558129045d4012f5df3de966a36`,
+with `review_complete: true` and zero findings. Historical local finding
+`ad6c1c90-3cab-4bb4-b4cb-74007dc3a5cb` — Correctness / `informational`
+(Low) remains unchanged: the Board tap test does not positively identify its
+recipient. Geometry and workbench/logbook clicks cover the reported overlap.
+
+The three remote checks passed on each child head. Sources:
+[PR #17 verify job](https://github.com/prophen/side-quest-studio/actions/runs/46592600777/job/142453857169)
+and [PR #18 verify job](https://github.com/prophen/side-quest-studio/actions/runs/46594128313/job/142458921217).
+Their recorded full local checks passed 15 unit tests and respectively 50 and
+49 Chromium tests, plus formatting and build. These are child-snapshot results,
+not combined-head results. PR #17 additionally had a fresh two-case healthy-save
+and failed-refresh probe on December 2; both passed.
+
+The integration includes both fixes at
+`0dc9984` and requires full checks and a completed Qodo review of the final
+combined head before merging PR #12 to main. Consult
+[PR #12](https://github.com/prophen/side-quest-studio/pull/12) for that head's
+checks and review; do not infer approval from this historical note. Stored
+finding statuses were not manually changed. Low findings remain for owner
+attention, including historical local empty-export
+`2f75c445-0aa9-4520-a9d0-64da0b5f47a0` (Correctness / `informational`)
+and format-check reporting concern `f3edcdf3-1141-4c9c-b944-6b2ab8a95216`
+(Maintainability / `informational`). No separate types were supplied for these
+local findings.
+
+The old review runtime handle was removed from this file; it remains in Git
+history. History was not rewritten.
+
+Combined-snapshot local verification on December 2 passed `CI=1 npm run check`:
+formatting, 15 unit tests, 51 Chromium tests (28.9 seconds), and production build.
+`npx prettier --check AGENTS.md docs/DAY-7-REVIEW.md` and `git diff --check`
+also passed. Application files and tests match integration commit `0dc9984`;
+only this evidence note and the README deployment description were updated.
+Remote verification of the final documentation commit remains a separate gate.
