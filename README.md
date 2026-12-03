@@ -1,37 +1,62 @@
 # Side Quest Studio
 
-A cozy pixel-art studio for small creative beginnings. Day 1 is a working writing quest: walk to the desk, put something on the page, and unlock a notebook that keeps your passages together. No streak penalties or word-count targets.
+A cozy pixel-art studio for small creative beginnings. Walk to the desk, put something on the page, and unlock a notebook that keeps your passages together. Use the workbench to keep a local project log. No streak penalties or word-count targets.
 
 ## Run locally
 
-Use Node.js 22.12+ (or a newer supported release) and npm.
+Use Git, Node.js 22.12+ (or a newer supported release), and npm. The local app needs no account, backend, API keys, or environment file. Installing dependencies and Chromium requires network access unless they are already cached.
+
+In a terminal, obtain the public repository and enter its directory:
 
 ```sh
+git clone https://github.com/prophen/side-quest-studio.git
+cd side-quest-studio
 npm ci
 npm run dev
 ```
 
-Open the localhost URL printed by Vite. T3's project scripts include **Run studio**, **Verify app**, **Build**, and **Install dependencies**.
+Open the localhost URL printed by Vite. The dev server stays running in that terminal; press **Ctrl+C** to stop it before continuing with verification. Run the remaining commands from the same repository directory. T3's project scripts include **Run studio**, **Verify app**, **Build**, and **Install dependencies**; T3 is optional.
+
+Install the Chromium browser required by the tests, then run the full verification:
 
 ```sh
-npx playwright install chromium  # once per machine
-npm test                        # storage unit tests
+npx playwright install chromium  # first setup; rerun after Playwright upgrades
+npm run check                   # formatting, unit tests, Chromium tests, build
+```
+
+On Linux CI, use `npx playwright install --with-deps chromium` to install browser system dependencies too; installing those system packages may require administrator access. The install command may reuse an existing browser cache.
+
+Stop any dev or preview server you started before `npm run check` or `npm run test:e2e`, and leave **port 4173 available**. Playwright starts Vite on `127.0.0.1:4173` with `--strictPort`. Locally it can reuse a server already listening there, which could test the wrong checkout or an old preview build; in CI it does not reuse an existing server. If another project's server occupies the port, ask its owner to stop it or wait until the port is free.
+
+For individual checks or a production-build preview:
+
+```sh
+npm test                        # storage and lighting unit tests
 npm run test:e2e                 # full browser flows in Chromium
-npm run check                   # format, tests, and production build
 npm run build                   # static output in dist/
 npm run preview                 # serve the production build locally
 ```
 
-The Playwright suite manages its own Vite server on port 4173. On Linux CI, install browser system dependencies with `npx playwright install --with-deps chromium`.
+Open the URL printed by the preview server, then press **Ctrl+C** in its terminal when finished. Preview normally uses port 4173, so stop it before running browser tests again. `npm run check` already includes the production build; a separate build is useful when previewing after changes.
 
-## Day 1
+## Optional review, deployment, and monitoring access
+
+The commands above run and verify the app locally. The account-dependent factory steps are separate:
+
+- **GitHub and Qodo review:** cloning the public repository needs no GitHub account. Pushing branches, opening pull requests, and using repository checks require a GitHub account with appropriate repository or fork access. Qodo review requires configured Qodo authentication and review access, plus access to the connected repository. A local test pass does not establish a completed Qodo review.
+- **Vercel deployment:** requires a Vercel account or team with permission to configure the project and its GitHub integration. Configure the Vite build (`npm run build`) and output directory (`dist`). Set `VITE_SITE_URL` to the deployed public origin when building share metadata. Deployment is optional for local use; a preview URL does not prove a production deployment.
+- **Checkly monitoring:** requires a Checkly account or workspace with permission to create checks, a reachable deployed URL, and configured check/alert settings. A local clone does not provision monitoring or prove a check is active. Monitoring setup and credentials are manual prerequisites, not part of `npm run check`.
+
+Keep service credentials out of source control. None of these services is required to save writing in this browser.
+
+## Current features
 
 - An independent character follows a short preset path to the writing desk. An eight-frame sprite walk cycle uses complete poses with bent knees and opposing arm swings, playing two relaxed strides during the journey. Reduced-motion mode skips movement.
 - Write or paste a passage, with an optional title. Only non-whitespace content is required.
 - The first successful save unlocks one notebook. Later passages go inside it; reopen and edit any passage.
 - Search your notebook by title or full passage text. Search ignores capitalization, resets when the notebook opens, and leaves full-collection backups unchanged. Use Clear search to immediately return to the full notebook and focus the search field.
 - Download the whole collection as readable Markdown. The editor also downloads unsaved drafts.
-- The workbench opens its own “Log a bit of progress” quest. Save what you worked on, with an optional project name and next step, to unlock a logbook beside the computer. Reopen, edit, and download entries from the logbook. Each station keeps its own quest panel below the room, stacking on narrow screens. The content board is marked coming soon. Free movement, furniture placement, backend/accounts, AI features, deployment, and later milestone decorations are outside Day 1.
+- The workbench opens its own “Log a bit of progress” quest. Save what you worked on, with an optional project name and next step, to unlock a logbook beside the computer. Reopen, edit, and download entries from the logbook. Each station keeps its own quest panel below the room, stacking on narrow screens. The content board is marked coming soon. Free movement, furniture placement, backend/accounts, cloud sync, AI features, and later milestone decorations are not implemented.
 - The studio follows the device clock: daylight (8am–5pm), dusk (5–8pm and 6–8am), and lamplight at night. The same room art is dimmed with CSS filters and a lamp glow, with no extra images. A dark system color scheme keeps it at night. Add `?phase=day`, `?phase=dusk` or `?phase=night` to the URL to preview a phase. The writing page and notebook stay lamp-lit at every hour. Fonts (Spectral, Archivo Narrow) are self-hosted, so no font requests leave the browser.
 - Native keyboard-accessible dialogs, visible focus, labeled controls, status/error announcements, responsive layout, and reduced-motion support.
 
@@ -61,4 +86,4 @@ Qodo completed its review of PR #1 at `d4c071a`, identifying two recommended fix
 
 ## Artwork
 
-Generated room/character assets and approved concepts are preserved in `public/art/` and `docs/art/`; prompts are in [docs/art/PROMPTS.md](docs/art/PROMPTS.md). The standing character's alpha was inspected and its compositing checked in the rendered studio. The private reference photo is not included. See [docs/DAY-1-HANDOFF.md](docs/DAY-1-HANDOFF.md) for the original agreed scope.
+Generated room/character assets and approved concepts are preserved in `public/art/` and `docs/art/`; prompts are in [docs/art/PROMPTS.md](docs/art/PROMPTS.md). The standing character's alpha was inspected and its compositing checked in the rendered studio. The private reference photo is not included. See [docs/DAY-1-HANDOFF.md](docs/DAY-1-HANDOFF.md) for the original Day 1 scope; it is historical context, not the current feature list.
